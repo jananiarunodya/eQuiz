@@ -1,0 +1,695 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>e-Quiz | Manage Questions</title>
+    <link rel="stylesheet" href="admin.css">
+
+    <style>
+        .admin-question-form-card {
+            background: #ffffff;
+            border: 1px solid #dce3f0;
+            border-radius: 14px;
+            padding: 25px;
+            margin: 25px 0;
+            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
+        }
+
+        .admin-question-form-card h2,
+        .admin-existing-questions h2 {
+            color: #17365d;
+        }
+
+        .admin-question-form-card .admin-form {
+            padding: 0;
+            margin: 20px 0 0;
+            border: none;
+            box-shadow: none;
+            background: transparent;
+        }
+
+        .admin-existing-questions {
+            margin-top: 30px;
+        }
+
+        .admin-topic-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 20px;
+            margin: 25px 0;
+        }
+
+        .admin-topic-card {
+            background: white;
+            border: 1px solid #dce3f0;
+            border-radius: 12px;
+            padding: 25px;
+            text-align: left;
+            cursor: pointer;
+            transition: 0.2s;
+            color: #17365d;
+            font-family: inherit;
+        }
+
+        .admin-topic-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 5px 18px rgba(0,0,0,0.10);
+            border-color: #315bd6;
+        }
+
+        .admin-topic-card h3 {
+            margin: 0 0 12px;
+            font-size: 19px;
+        }
+
+        .admin-topic-card p {
+            margin: 0 0 15px;
+            color: #64748b;
+        }
+
+        .topic-icon {
+            font-size: 30px;
+            display: block;
+            margin-bottom: 12px;
+        }
+
+        .topic-open-label {
+            color: #315bd6;
+            font-weight: bold;
+        }
+
+        .admin-question-card {
+            background: white;
+            border: 1px solid #dce3f0;
+            border-radius: 12px;
+            padding: 20px;
+            margin: 18px 0;
+        }
+
+        .admin-question-card h3 {
+            color: #17365d;
+        }
+
+        .admin-question-card p {
+            margin: 9px 0;
+            color: #52627a;
+        }
+
+        .question-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 18px;
+        }
+
+        .admin-delete {
+            background: #fde8e8;
+            color: #b42318;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .admin-secondary {
+            cursor: pointer;
+        }
+
+        .back-to-topics {
+            background: none;
+            border: none;
+            color: #315bd6;
+            font-size: 15px;
+            cursor: pointer;
+            padding: 10px 0;
+            margin-bottom: 15px;
+        }
+
+        .question-options {
+            margin-top: 15px;
+            padding: 12px;
+            background: #f5f7fb;
+            border-radius: 8px;
+        }
+
+        .question-options p {
+            margin: 7px 0;
+        }
+
+        .empty-message {
+            color: #64748b;
+            padding: 20px 0;
+        }
+    </style>
+</head>
+
+<body id="manage-questions-page">
+
+    <!-- Admin Navigation Bar -->
+    <header class="admin-navbar">
+
+        <a href="adminDash.html" class="admin-brand">
+            <span class="student-logo">
+                <div class="form-icon">
+                    <img src="assets/icons/eQuiz%20icon_blue.png"
+                         alt="e-Quiz logo">
+                </div>
+            </span>
+            <span>e-Quiz</span>
+        </a>
+
+        <div class="admin-user">
+            <span class="admin-name">Administrator</span>
+
+            <button class="admin-logout"
+                    onclick="window.location.href='adminLogin.html'">
+                Logout
+            </button>
+        </div>
+
+    </header>
+
+    <main class="admin-container">
+
+        <a class="admin-back" href="adminDash.html">
+            ← Back to Dashboard
+        </a>
+
+        <!-- Quiz Cards -->
+        <section id="topicsView">
+
+            <h2 class="admin-subheading">Available Topics</h2>
+
+            <div id="topicList" class="admin-topic-grid"></div>
+
+        </section>
+
+        <!-- Selected Quiz Questions -->
+        <section id="questionsView" hidden>
+
+            <button type="button" class="back-to-topics"
+                    onclick="showTopics()">
+                ← Back to Topics
+            </button>
+
+            <h1 id="selectedQuizTitle"></h1>
+
+            <p id="selectedQuizCount"></p>
+
+            <div class="admin-question-form-card">
+
+                <!-- Existing Questions -->
+                <div class="admin-existing-questions">
+
+                    <h2>Existing Questions</h2>
+
+                    <div id="questionList"></div>
+
+                </div>
+
+                <!-- Add / Edit Question -->
+                <h2 id="questionFormTitle">Add New Question</h2>
+
+                <p>Add a new question or edit an existing question.</p>
+
+                <form class="admin-form" id="questionForm">
+
+                    <input type="hidden" id="quizSelect">
+
+                    <label for="questionText">Question</label>
+                    <textarea id="questionText" required
+                              placeholder="Enter your question"></textarea>
+
+                    <label for="optionA">Option A</label>
+                    <input id="optionA" required
+                           placeholder="Enter option A">
+
+                    <label for="optionB">Option B</label>
+                    <input id="optionB" required
+                           placeholder="Enter option B">
+
+                    <label for="optionC">Option C</label>
+                    <input id="optionC" required
+                           placeholder="Enter option C">
+
+                    <label for="optionD">Option D</label>
+                    <input id="optionD" required
+                           placeholder="Enter option D">
+
+                    <label for="correctAnswer">Correct Answer</label>
+                    <select id="correctAnswer" required>
+                        <option value="">Select correct answer</option>
+                        <option value="A">Option A</option>
+                        <option value="B">Option B</option>
+                        <option value="C">Option C</option>
+                        <option value="D">Option D</option>
+                    </select>
+
+                    <button type="submit" class="admin-button"
+                            id="saveQuestion">
+                        Add Question
+                    </button>
+
+                    <button type="button" class="admin-secondary"
+                            onclick="resetForm()">
+                        Clear
+                    </button>
+
+                </form>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <script>
+
+        let editingId = null;
+        let activeQuizId = null;
+
+        // Load quiz cards from database
+        async function renderTopics() {
+
+            const topicList = document.getElementById("topicList");
+
+            topicList.replaceChildren();
+            topicList.textContent = "Loading quizzes...";
+
+            try {
+
+                const response = await fetch("backend/get-quizzes.php");
+
+                const data = await response.json();
+
+                topicList.replaceChildren();
+
+                if (!data.success) {
+                    topicList.textContent =
+                        data.message || "Unable to load quizzes.";
+                    return;
+                }
+
+                if (data.quizzes.length === 0) {
+                    topicList.textContent = "No quizzes available yet.";
+                    return;
+                }
+
+                data.quizzes.forEach(quiz => {
+
+                    const card = document.createElement("button");
+
+                    card.type = "button";
+                    card.className = "admin-topic-card";
+
+                    const icon = document.createElement("span");
+                    icon.className = "topic-icon";
+                    icon.textContent = "📚";
+
+                    const heading = document.createElement("h3");
+                    heading.textContent = quiz.title;
+
+                    const questionCount = document.createElement("p");
+
+                    const count = Number(quiz.actual_question_count);
+
+                    questionCount.textContent =
+                        count + (count === 1 ? " Question" : " Questions");
+
+                    const status = document.createElement("p");
+                    status.textContent = "Status: " + quiz.status;
+
+                    const openLabel = document.createElement("span");
+                    openLabel.className = "topic-open-label";
+                    openLabel.textContent = "Manage Questions →";
+
+                    card.append(
+                        icon,
+                        heading,
+                        questionCount,
+                        status,
+                        openLabel
+                    );
+
+                    card.addEventListener("click", () => {
+                        openQuiz(quiz.quiz_id, quiz.title);
+                    });
+
+                    topicList.appendChild(card);
+
+                });
+
+            } catch (error) {
+
+                console.error(error);
+
+                topicList.textContent =
+                    "An error occurred while loading quizzes.";
+
+            }
+        }
+
+        // Open a selected quiz
+        async function openQuiz(quizId, title) {
+
+            activeQuizId = quizId;
+
+            document.getElementById("quizSelect").value = quizId;
+
+            document.getElementById("topicsView").hidden = true;
+            document.getElementById("questionsView").hidden = false;
+
+            document.getElementById("selectedQuizTitle").textContent =
+                title;
+
+            resetForm();
+
+            await renderQuestionsForQuiz();
+
+            window.scrollTo({
+                top: 0,
+                behavior: "smooth"
+            });
+        }
+
+        // Return to quiz cards
+        function showTopics() {
+
+            activeQuizId = null;
+            editingId = null;
+
+            document.getElementById("topicsView").hidden = false;
+            document.getElementById("questionsView").hidden = true;
+
+            renderTopics();
+        }
+
+        // Load questions belonging to selected quiz
+        async function renderQuestionsForQuiz() {
+
+            const list = document.getElementById("questionList");
+
+            list.replaceChildren();
+            list.textContent = "Loading questions...";
+
+            try {
+
+                const response = await fetch(
+                    "backend/get-questions.php?quiz_id=" +
+                    encodeURIComponent(activeQuizId)
+                );
+
+                const data = await response.json();
+
+                list.replaceChildren();
+
+                if (!data.success) {
+                    list.textContent =
+                        data.message || "Unable to load questions.";
+                    return;
+                }
+
+                const questions = data.questions;
+
+                document.getElementById("selectedQuizCount").textContent =
+                    questions.length +
+                    (questions.length === 1 ? " Question" : " Questions");
+
+                if (questions.length === 0) {
+
+                    const message = document.createElement("p");
+                    message.className = "empty-message";
+                    message.textContent =
+                        "No questions have been added to this quiz yet.";
+
+                    list.appendChild(message);
+                    return;
+                }
+
+                questions.forEach((question, index) => {
+
+                    const card = document.createElement("article");
+                    card.className = "admin-question-card";
+
+                    const heading = document.createElement("h3");
+                    heading.textContent = "Question " + question.question_number;
+
+                    const questionText = document.createElement("p");
+                    questionText.textContent = question.question_text;
+
+                    const options = document.createElement("div");
+                    options.className = "question-options";
+
+                    ["A", "B", "C", "D"].forEach(letter => {
+
+                        const option = document.createElement("p");
+
+                        option.textContent =
+                            letter + ". " +
+                            (question.options[letter] || "");
+
+                        options.appendChild(option);
+
+                    });
+
+                    const answer = document.createElement("p");
+
+                    answer.textContent =
+                        "Correct answer: Option " + question.correct_answer;
+
+                    const actions = document.createElement("div");
+                    actions.className = "question-actions";
+
+                    const editButton = document.createElement("button");
+                    editButton.type = "button";
+                    editButton.className = "admin-secondary";
+                    editButton.textContent = "Edit";
+
+                    editButton.addEventListener("click", () => {
+                        editQuestion(question);
+                    });
+
+                    const deleteButton = document.createElement("button");
+                    deleteButton.type = "button";
+                    deleteButton.className = "admin-delete";
+                    deleteButton.textContent = "Delete";
+
+                    deleteButton.addEventListener("click", () => {
+                        deleteQuestion(question.question_id);
+                    });
+
+                    actions.append(editButton, deleteButton);
+
+                    card.append(
+                        heading,
+                        questionText,
+                        options,
+                        answer,
+                        actions
+                    );
+
+                    list.appendChild(card);
+
+                });
+
+            } catch (error) {
+
+                console.error(error);
+
+                list.textContent =
+                    "An error occurred while loading questions.";
+
+            }
+        }
+
+        // Reset question form
+        function resetForm() {
+
+            document.getElementById("questionForm").reset();
+
+            editingId = null;
+
+            document.getElementById("quizSelect").value =
+                activeQuizId || "";
+
+            document.getElementById("saveQuestion").textContent =
+                "Add Question";
+
+            document.getElementById("questionFormTitle").textContent =
+                "Add New Question";
+        }
+
+        // Add or update question
+        document.getElementById("questionForm")
+            .addEventListener("submit", async function(event) {
+
+                event.preventDefault();
+
+                if (!activeQuizId) {
+                    alert("Please select a quiz first.");
+                    return;
+                }
+
+                const questionData = {
+
+                    quiz_id: activeQuizId,
+                    question_id: editingId,
+
+                    question_text:
+                        document.getElementById("questionText").value.trim(),
+
+                    options: {
+
+                        A: document.getElementById("optionA").value.trim(),
+                        B: document.getElementById("optionB").value.trim(),
+                        C: document.getElementById("optionC").value.trim(),
+                        D: document.getElementById("optionD").value.trim()
+
+                    },
+
+                    correct_answer:
+                        document.getElementById("correctAnswer").value
+
+                };
+
+                const saveButton =
+                    document.getElementById("saveQuestion");
+
+                saveButton.disabled = true;
+
+                try {
+
+                    const response = await fetch(
+                        "backend/save-question.php",
+                        {
+                            method: "POST",
+                            headers: {
+                                "Content-Type": "application/json"
+                            },
+                            body: JSON.stringify(questionData)
+                        }
+                    );
+
+                    const data = await response.json();
+
+                    if (!data.success) {
+                        alert(data.message || "Unable to save question.");
+                        return;
+                    }
+
+                    alert(data.message);
+
+                    resetForm();
+
+                    await renderQuestionsForQuiz();
+
+                    await renderTopics();
+
+                } catch (error) {
+
+                    console.error(error);
+                    alert("An error occurred while saving the question.");
+
+                } finally {
+
+                    saveButton.disabled = false;
+
+                }
+
+            });
+
+        // Edit question
+        function editQuestion(question) {
+
+            editingId = question.question_id;
+
+            document.getElementById("quizSelect").value = activeQuizId;
+
+            document.getElementById("questionText").value =
+                question.question_text;
+
+            document.getElementById("optionA").value =
+                question.options.A || "";
+
+            document.getElementById("optionB").value =
+                question.options.B || "";
+
+            document.getElementById("optionC").value =
+                question.options.C || "";
+
+            document.getElementById("optionD").value =
+                question.options.D || "";
+
+            document.getElementById("correctAnswer").value =
+                question.correct_answer;
+
+            document.getElementById("questionFormTitle").textContent =
+                "Edit Question";
+
+            document.getElementById("saveQuestion").textContent =
+                "Save Changes";
+
+            document.querySelector(".admin-question-form-card")
+                .scrollIntoView({
+                    behavior: "smooth",
+                    block: "center"
+                });
+
+            document.getElementById("questionText").focus();
+        }
+
+        // Delete question
+        async function deleteQuestion(questionId) {
+
+            if (!confirm("Are you sure you want to delete this question?")) {
+                return;
+            }
+
+            try {
+
+                const response = await fetch(
+                    "backend/delete-question.php",
+                    {
+                        method: "POST",
+                        headers: {
+                            "Content-Type": "application/json"
+                        },
+                        body: JSON.stringify({
+                            question_id: questionId
+                        })
+                    }
+                );
+
+                const data = await response.json();
+
+                if (!data.success) {
+                    alert(data.message || "Unable to delete question.");
+                    return;
+                }
+
+                alert(data.message);
+
+                if (String(editingId) === String(questionId)) {
+                    resetForm();
+                }
+
+                await renderQuestionsForQuiz();
+
+                await renderTopics();
+
+            } catch (error) {
+
+                console.error(error);
+                alert("An error occurred while deleting the question.");
+
+            }
+        }
+
+        // Initial page loading
+        renderTopics();
+
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>e-Quiz | Admin Results</title>
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body id="admin-results-page">
+
+<!-- Admin Navigation Bar -->
+<header class="admin-navbar">
+
+    <a href="adminDash.html" class="admin-brand">
+        <span class="student-logo">
+                <div class="form-icon">
+    <img src="assets/icons/eQuiz%20icon_blue.png" alt="e-Quiz logo">
+</div></span>
+        <span>e-Quiz</span>
+    </a>
+
+    <div class="admin-user">
+        <span class="admin-name">Administrator</span>
+
+        <button class="admin-logout"
+                onclick="window.location.href='adminLogin.html'">
+            Logout
+        </button>
+    </div>
+
+</header>
+
+<main class="admin-container">
+    <h1>Quizzes and Student Results</h1>
+    <p>View quizzes and review students' performance.</p>
+
+    <h2 class="admin-subheading">Available Quizzes</h2>
+    <div id="quizList"></div>
+
+    <h2 class="admin-subheading">Student Results</h2>
+
+    <div class="admin-table-wrapper">
+        <table class="admin-table">
+            <thead>
+                <tr>
+                    <th>Student</th>
+                    <th>Quiz</th>
+                    <th>Marks</th>
+                    <th>Percentage</th>
+                </tr>
+            </thead>
+            <tbody id="studentResults">
+                <tr>
+                    <td colspan="4">No student results available yet.</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <a class="admin-back" href="adminDash.html">
+        ← Back to Dashboard
+    </a>
+     <p class="footer-text">© 2026 e-Quiz | MIT4301 • 24550043 • Arunodya</p>
+</main>
+
+<script>
+const quizzes = JSON.parse(localStorage.getItem("adminQuizzes") || "[]");
+const quizList = document.getElementById("quizList");
+
+if (quizzes.length === 0) {
+    quizList.textContent = "No quizzes created yet.";
+} else {
+    quizzes.forEach(quiz => {
+        const card = document.createElement("div");
+        card.className = "admin-question-card";
+
+        const title = document.createElement("h3");
+        title.textContent = quiz.title;
+
+        const details = document.createElement("p");
+        details.textContent =
+            quiz.questions + " questions • " + quiz.duration + " minutes";
+
+        card.append(title, details);
+        quizList.appendChild(card);
+    });
+}
+</script>
+
+</body>
+</html>

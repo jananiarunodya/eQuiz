@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard | e-Quiz</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="layout">
+  <aside class="sidebar">
+    <a class="brand" href="dashboard.html"><span class="brand-icon">Q</span><span>e-Quiz<small>LEARN. PRACTISE. SUCCEED.</small></span></a>
+    <nav aria-label="Main navigation"><a class="nav-link active" href="dashboard.html"><span class="nav-icon">⌂</span>Dashboard</a>
+<a class="nav-link " href="available-quizzes.html"><span class="nav-icon">▤</span>Available Quizzes</a>
+<a class="nav-link " href="my-results.html"><span class="nav-icon">▥</span>My Results</a></nav>
+    <div class="sidebar-bottom">
+      <a href="stuLogin.html" class="nav-link logout"><span class="nav-icon">↪</span>Log out</a>
+      <div class="copyright">© 2026 e-Quiz</div>
+    </div>
+  </aside>
+  <main class="main">
+    <header class="topbar"><div class="user"><span>Student</span><span class="avatar">S</span></div></header>
+    <div class="content">
+
+      <section class="welcome">
+        <div><h1>Welcome back, Student! 👋</h1><p class="sub">Ready to challenge yourself? Take quizzes and track your learning progress.</p></div>
+      </section>
+      <section class="stats" aria-label="Learning statistics">
+        <article class="stat"><div class="stat-top"><span>Available</span><span class="stat-icon">▤</span></div><h2>4</h2><p>Quizzes to explore</p></article>
+        <article class="stat"><div class="stat-top"><span>Completed</span><span class="stat-icon">✓</span></div><h2>3</h2><p>Quizzes completed</p></article>
+        <article class="stat"><div class="stat-top"><span>Average score</span><span class="stat-icon">★</span></div><h2>82%</h2><p>Across completed quizzes</p></article>
+        <article class="stat"><div class="stat-top"><span>Best score</span><span class="stat-icon">◷</span></div><h2>95%</h2><p>Your personal best</p></article>
+      </section>
+      <section class="banner"><div><span class="eyebrow">YOUR NEXT CHALLENGE</span><h2>Small steps. Big achievements.</h2><p class="sub">Every quiz is an opportunity to learn something new. Put your knowledge to the test today.</p><br><a class="btn" href="available-quizzes.html">Find a Quiz →</a></div><div class="banner-art" aria-hidden="true">✓</div></section>
+      <section>
+        <div class="section-head"><div><h2>Recent Results</h2><p>Review your latest quiz attempts.</p></div><a class="btn btn-light" href="my-results.html">View all results →</a></div>
+        
+<div class="table-wrap">
+  <table class="results-table">
+    <thead>
+      <tr>
+        <th>QUIZ</th>
+        <th>DATE COMPLETED</th>
+        <th>SCORE</th>
+        <th>PERFORMANCE</th>
+        <th>STATUS</th>
+        <th>REPORT</th>
+      </tr>
+    </thead>
+
+    <tbody id="resultsRows">
+      <tr>
+        <td class="result-title">Introduction to Programming</td>
+        <td>18 Oct 2026</td>
+        <td class="score">95%</td>
+        <td>Excellent</td>
+        <td><span class="status">Passed</span></td>
+        <td>
+          <button class="btn btn-light" type="button"
+            onclick="downloadIndividualReport(this)">
+            Download PDF
+          </button>
+        </td>
+      </tr>
+
+      <tr>
+        <td class="result-title">Database Fundamentals</td>
+        <td>16 Oct 2026</td>
+        <td class="score">80%</td>
+        <td>Good</td>
+        <td><span class="status">Passed</span></td>
+        <td>
+          <button class="btn btn-light" type="button"
+            onclick="downloadIndividualReport(this)">
+            Download PDF
+          </button>
+        </td>
+      </tr>
+
+      <tr>
+        <td class="result-title">Data and Network Security</td>
+        <td>14 Oct 2026</td>
+        <td class="score">71%</td>
+        <td>Satisfactory</td>
+        <td><span class="status">Passed</span></td>
+        <td>
+          <button class="btn btn-light" type="button"
+            onclick="downloadIndividualReport(this)">
+            Download PDF
+          </button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+      </section>
+
+      <footer class="footer"><span>© 2026 e-Quiz</span></footer>
+    </div>
+  </main>
+</div>
+ <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.2/html2pdf.bundle.min.js">
+const search = document.getElementById('resultSearch');
+const rows = [...document.querySelectorAll('#resultsRows tr')];
+const empty = document.getElementById('noResults');
+
+search.addEventListener('input', () => {
+  const term = search.value.trim().toLowerCase();
+  let shown = 0;
+
+  rows.forEach(row => {
+    const match = row.textContent.toLowerCase().includes(term);
+    row.style.display = match ? '' : 'none';
+    if (match) shown++;
+  });
+
+  empty.style.display = shown ? 'none' : 'block';
+});
+
+function getQuizData(row) {
+  const cells = row.querySelectorAll('td');
+
+  return {
+    quiz: cells[0].innerText.trim(),
+    date: cells[1].innerText.trim(),
+    score: cells[2].innerText.trim(),
+    performance: cells[3].innerText.trim(),
+    status: cells[4].innerText.trim()
+  };
+}
+
+function createReportElement(title, content) {
+  const report = document.createElement('div');
+
+  report.style.cssText = `
+    font-family: Arial, Helvetica, sans-serif;
+    color: #243323;
+    padding: 35px;
+    background: #ffffff;
+    width: 100%;
+  `;
+
+  report.innerHTML = `
+    <div style="border-bottom:3px solid #2D5A27;padding-bottom:18px;margin-bottom:25px">
+      <h1 style="color:#2D5A27;margin:0 0 8px;font-size:27px">
+        e-Quiz
+      </h1>
+      <p style="margin:0;color:#697568;font-size:12px">
+        LEARN. PRACTISE. SUCCEED.
+      </p>
+    </div>
+
+    <h2 style="color:#2D5A27;margin-bottom:20px">${title}</h2>
+
+    ${content}
+
+    <div style="margin-top:35px;padding-top:12px;border-top:1px solid #D8E2D5;color:#697568;font-size:11px">
+      Generated on ${new Date().toLocaleDateString()} | e-Quiz
+    </div>
+  `;
+
+  return report;
+}
+
+function reportRow(label, value) {
+  const row = document.createElement('div');
+
+  row.style.cssText = `
+    display:flex;
+    justify-content:space-between;
+    gap:20px;
+    padding:13px 10px;
+    border-bottom:1px solid #D8E2D5;
+    font-size:13px;
+  `;
+
+  const name = document.createElement('strong');
+  name.textContent = label;
+
+  const result = document.createElement('span');
+  result.textContent = value;
+  result.style.textAlign = 'right';
+
+  row.append(name, result);
+  return row;
+}
+
+function downloadPDF(element, filename) {
+  const options = {
+    margin: 10,
+    filename: filename,
+    image: { type: 'jpeg', quality: 0.98 },
+    html2canvas: { scale: 2, useCORS: true },
+    jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+  };
+
+  html2pdf().set(options).from(element).save();
+}
+
+function downloadIndividualReport(button) {
+  const row = button.closest('tr');
+  const data = getQuizData(row);
+
+  const content = document.createElement('div');
+
+  content.append(
+    reportRow('Student', 'Student'),
+    reportRow('Quiz title', data.quiz),
+    reportRow('Date completed', data.date),
+    reportRow('Score', data.score),
+    reportRow('Performance', data.performance),
+    reportRow('Result status', data.status)
+  );
+
+  const report = createReportElement('Individual Quiz Result Report', '');
+  report.append(content);
+
+  downloadPDF(
+    report,
+    'e-Quiz-' + data.quiz.replace(/[^a-z0-9]+/gi, '-') + '-Result.pdf'
+  );
+}
+
+function downloadOverallReport() {
+  const data = rows.map(getQuizData);
+
+  if (!data.length) {
+    alert('There are no quiz results to include in the report.');
+    return;
+  }
+
+  const scores = data.map(item => parseFloat(item.score) || 0);
+  const average = scores.reduce((sum, score) => sum + score, 0) / scores.length;
+  const highest = Math.max(...scores);
+
+  const content = document.createElement('div');
+
+  content.append(
+    reportRow('Student', 'Student'),
+    reportRow('Completed quizzes', String(data.length)),
+    reportRow('Average score', average.toFixed(1) + '%'),
+    reportRow('Highest score', highest + '%')
+  );
+
+  const heading = document.createElement('h3');
+  heading.textContent = 'Quiz History';
+  heading.style.cssText = 'color:#2D5A27;margin-top:30px';
+  content.append(heading);
+
+  const table = document.createElement('table');
+  table.style.cssText = `
+    width:100%;
+    border-collapse:collapse;
+    font-size:10px;
+    margin-top:12px;
+  `;
+
+  const thead = document.createElement('thead');
+  const headerRow = document.createElement('tr');
+
+  ['Quiz', 'Date', 'Score', 'Performance', 'Status'].forEach(label => {
+    const th = document.createElement('th');
+    th.textContent = label;
+    th.style.cssText = `
+      background:#E8F4E6;
+      color:#2D5A27;
+      border:1px solid #D8E2D5;
+      padding:9px 6px;
+      text-align:left;
+    `;
+    headerRow.append(th);
+  });
+
+  thead.append(headerRow);
+  table.append(thead);
+
+  const tbody = document.createElement('tbody');
+
+  data.forEach(item => {
+    const tr = document.createElement('tr');
+
+    [item.quiz, item.date, item.score, item.performance, item.status]
+      .forEach(value => {
+        const td = document.createElement('td');
+        td.textContent = value;
+        td.style.cssText = `
+          border:1px solid #D8E2D5;
+          padding:9px 6px;
+          vertical-align:top;
+        `;
+        tr.append(td);
+      });
+
+    tbody.append(tr);
+  });
+
+  table.append(tbody);
+  content.append(table);
+
+  const report = createReportElement('Overall Student Result Report', '');
+  report.append(content);
+
+  downloadPDF(report, 'e-Quiz-Overall-Result-Report.pdf');
+}
+</script>
+</body>
+</html>

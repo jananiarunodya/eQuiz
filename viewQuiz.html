@@ -1,0 +1,157 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>e-Quiz | Available Quizzes</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body id="view-quizzes-page">
+
+    <!-- Navigation Bar -->
+    <header class="student-navbar">
+
+        <div class="student-brand">
+            <span class="student-logo">
+                <div class="form-icon">
+                    <img src="assets/icons/eQuiz%20icon_green.png" alt="e-Quiz logo">
+                </div>
+            </span>
+            <span>e-Quiz</span>
+        </div>
+
+        <div class="student-user">
+
+            <button class="student-profile-btn"
+                    type="button"
+                    onclick="window.location.href='stuLandingPage.html#profilePanel'"
+                    aria-label="Edit student profile"
+                    title="Edit Profile">
+                <span class="profile-icon">👤</span>
+            </button>
+
+            <span class="student-name" id="studentName">Student</span>
+
+            <button class="student-logout"
+                    type="button"
+                    onclick="window.location.href='stuLogin.html'">
+                Logout
+            </button>
+
+        </div>
+
+    </header>
+
+    <main class="quiz-page-container">
+
+        <!-- Page Heading -->
+        <section class="quiz-page-heading">
+
+            <a href="stuLandingPage.html" class="back-link">
+                ← Back to Dashboard
+            </a>
+
+            <h1>Available Quizzes</h1>
+            <p>Choose a quiz and test your knowledge.</p>
+
+        </section>
+
+        <!-- Quiz List -->
+        <section class="available-quiz-list">
+
+            <!-- Computer Fundamentals -->
+            <article class="available-quiz-card">
+
+                <div class="quiz-card-top">
+                    <span class="quiz-subject-icon">💻</span>
+                    <span class="quiz-level beginner">Beginner</span>
+                </div>
+
+                <h2>Computer Fundamentals</h2>
+
+                <p class="quiz-description">
+                    Test your knowledge of computers and basic IT concepts.
+                </p>
+
+                <div class="quiz-details">
+                    <span>📝 10 Questions</span>
+                    <span>⏱ 15 Minutes</span>
+                </div>
+
+                <button class="start-quiz-btn"
+                        type="button"
+                        onclick="startQuiz(1)">
+                    Start Quiz →
+                </button>
+
+            </article>
+
+            <!-- Mathematics for ICT -->
+            <article class="available-quiz-card">
+
+                <div class="quiz-card-top">
+                    <span class="quiz-subject-icon">🔢</span>
+                    <span class="quiz-level intermediate">Intermediate</span>
+                </div>
+
+                <h2>Mathematics for ICT</h2>
+
+                <p class="quiz-description">
+                    Practise mathematical concepts and improve your problem-solving skills.
+                </p>
+
+                <div class="quiz-details">
+                    <span>📝 15 Questions</span>
+                    <span>⏱ 20 Minutes</span>
+                </div>
+
+                <button class="start-quiz-btn"
+                        type="button"
+                        onclick="startQuiz(2)">
+                    Start Quiz →
+                </button>
+
+            </article>
+
+        </section>
+
+        <footer class="student-footer">
+            © 2026 e-Quiz | MIT4301 • 24550043 • Arunodya
+        </footer>
+
+    </main>
+<script>
+
+    // Display the logged-in student's name
+    async function loadStudentName() {
+        try {
+            const response = await fetch("getStudentProfile.php");
+            const data = await response.json();
+
+            if (data.success) {
+                document.getElementById("studentName").textContent =
+                    data.name;
+            } else {
+                window.location.href = "stuLogin.html";
+            }
+
+        } catch (error) {
+            console.error("Error loading student name:", error);
+        }
+    }
+
+    // Open the selected quiz
+    function startQuiz(quizId) {
+        window.location.href = "takeQuiz.php?quiz_id=" + quizId;
+    }
+
+    // Load student details when page opens
+    loadStudentName();
+
+</script>
+
+</body>
+</html>

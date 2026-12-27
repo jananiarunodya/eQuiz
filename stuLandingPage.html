@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>e-Quiz | Student Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body id="student-dashboard-page">
+
+    <!-- Navigation Bar -->
+    <header class="student-navbar">
+        <div class="student-brand">
+            <span class="student-logo">
+                <div class="form-icon">
+    <img src="assets/icons/eQuiz%20icon_green.png" alt="e-Quiz logo">
+</div></span>
+            <span>e-Quiz</span>
+        </div>
+
+        <div class="student-user">
+            <button class="student-profile-btn"
+                    type="button"
+                    onclick="toggleProfile()"
+                    aria-label="Edit student profile"
+                    title="Edit Profile">
+                <span class="profile-icon">👤</span>
+            </button>
+
+            <span class="student-name">Student</span>
+
+            <button class="student-logout"
+                    type="button"
+                    onclick="window.location.href='stuLogin.html'">
+                Logout
+            </button>
+        </div>
+    </header>
+
+    <!-- Edit Profile Panel -->
+    <section class="profile-panel" id="profilePanel" hidden>
+        <h2>Edit Profile</h2>
+
+        <form id="profileForm">
+            <div class="profile-field">
+                <label for="studentNameInput">Full Name</label>
+                <input type="text"
+                       id="studentNameInput"
+                       placeholder="Enter your full name"
+                       autocomplete="name"
+                       required>
+            </div>
+
+            <div class="profile-field">
+                <label for="studentEmailInput">Email Address</label>
+                <input type="email"
+                       id="studentEmailInput"
+                       placeholder="Enter your email"
+                       autocomplete="email"
+                       required>
+            </div>
+
+            <p id="profileMessage" role="status"></p>
+
+            <div class="profile-actions">
+                <button type="submit" class="profile-save">
+                    Save Changes
+                </button>
+
+                <button type="button"
+                        class="profile-cancel"
+                        onclick="toggleProfile()">
+                    Cancel
+                </button>
+            </div>
+        </form>
+    </section>
+
+    <!-- Main Dashboard -->
+    <main class="student-dashboard">
+
+        <section class="student-welcome">
+            <h1 id="welcomeHeading">Welcome, Student!</h1>
+        </section>
+
+        <!-- Two Dashboard Cards -->
+        <section class="student-options">
+
+            <div class="student-card">
+                <div class="student-card-icon">📝</div>
+                <h2>Available Quizzes</h2>
+                <p>Explore available quizzes and test your knowledge.</p>
+
+                <button type="button"
+        onclick="window.location.href='viewQuiz.html'">
+    View Quizzes
+</button>
+            </div>
+
+            <div class="student-card">
+                <div class="student-card-icon">📊</div>
+                <h2>My Results</h2>
+                <p>View your quiz scores and review your performance.</p>
+
+                <button type="button"
+        onclick="window.location.href='viewResults.html'">
+    View Results
+</button>
+            </div>
+
+        </section>
+
+        <footer class="student-footer">
+            © 2026 e-Quiz |  MIT4301 • 24550043 • Arunodya 
+        </footer>
+
+    </main>
+
+    <script>
+    const profilePanel = document.getElementById("profilePanel");
+    const profileForm = document.getElementById("profileForm");
+    const nameInput = document.getElementById("studentNameInput");
+    const emailInput = document.getElementById("studentEmailInput");
+    const profileMessage = document.getElementById("profileMessage");
+
+    // Load logged-in student details
+    async function loadProfile() {
+        try {
+            const response = await fetch("getStudentProfile.php");
+            const data = await response.json();
+
+            if (data.success) {
+                document.querySelector(".student-name").textContent = data.name;
+
+                document.getElementById("welcomeHeading").textContent =
+                    "Welcome, " + data.name + "!";
+
+                nameInput.value = data.name;
+                emailInput.value = data.email;
+            } else {
+                window.location.href = "stuLogin.html";
+            }
+
+        } catch (error) {
+            console.error("Error loading student profile:", error);
+        }
+    }
+
+    // Open or close profile panel
+    function toggleProfile() {
+        if (profilePanel.hidden) {
+            profileMessage.textContent = "";
+            profilePanel.hidden = false;
+            nameInput.focus();
+        } else {
+            profilePanel.hidden = true;
+        }
+    }
+
+    // Save profile details
+    profileForm.addEventListener("submit", async function(event) {
+        event.preventDefault();
+
+        const name = nameInput.value.trim();
+        const email = emailInput.value.trim();
+
+        if (!name || !email) {
+            profileMessage.textContent =
+                "Please enter your name and email address.";
+            return;
+        }
+
+        // Profile update will be handled by your PHP backend.
+        profileMessage.textContent =
+            "Connect this form to your profile update PHP file.";
+    });
+
+    // Load profile when dashboard opens
+    loadProfile();
+</script>
+
+</body>
+</html>

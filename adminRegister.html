@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Registration | e-Quiz</title>
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+<main class="auth-container">
+    <div class="auth-card">
+        <h2>Admin Registration</h2>
+        <p>Create your e-Quiz administrator account.</p>
+
+        <form id="adminRegisterForm">
+
+            <div class="form-group">
+                <label for="fullName">Full Name</label>
+                <input
+                    type="text"
+                    id="fullName"
+                    name="fullName"
+                    required
+                    placeholder="Enter your full name">
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email Address</label>
+                <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    required
+                    placeholder="Enter your email address">
+            </div>
+
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input
+                    type="password"
+                    id="password"
+                    name="password"
+                    minlength="8"
+                    required
+                    placeholder="Minimum 8 characters">
+            </div>
+
+            <div class="form-group">
+                <label for="confirmPassword">Confirm Password</label>
+                <input
+                    type="password"
+                    id="confirmPassword"
+                    name="confirmPassword"
+                    minlength="8"
+                    required
+                    placeholder="Re-enter your password">
+            </div>
+
+            <p id="adminRegisterMessage" role="status"></p>
+
+            <button type="submit" id="registerButton">
+                Register as Admin
+            </button>
+
+        </form>
+
+        <p>
+            Already have an account?
+            <a href="adminLogin.html">Admin Login</a>
+        </p>
+
+        <p>
+            <a href="index.html">Back to Home</a>
+        </p>
+    </div>
+</main>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const form = document.getElementById("adminRegisterForm");
+    const message = document.getElementById("adminRegisterMessage");
+    const button = document.getElementById("registerButton");
+
+    form.addEventListener("submit", async function (event) {
+
+        event.preventDefault();
+
+        message.textContent = "";
+
+        const password = document.getElementById("password").value;
+        const confirmPassword = document.getElementById("confirmPassword").value;
+
+        if (password.length < 8) {
+            message.textContent = "Password must contain at least 8 characters.";
+            message.style.color = "red";
+            return;
+        }
+
+        if (password !== confirmPassword) {
+            message.textContent = "Passwords do not match.";
+            message.style.color = "red";
+            return;
+        }
+
+        button.disabled = true;
+        button.textContent = "Registering...";
+
+        try {
+            const formData = new FormData(form);
+
+            const response = await fetch("backend/admin-register.php", {
+                method: "POST",
+                body: formData
+            });
+
+            const result = await response.json();
+
+            message.textContent = result.message;
+            message.style.color = result.success ? "green" : "red";
+
+            if (result.success) {
+                form.reset();
+            }
+
+        } catch (error) {
+            message.textContent =
+                "Unable to connect to the server. Please try again.";
+            message.style.color = "red";
+
+        } finally {
+            button.disabled = false;
+            button.textContent = "Register as Admin";
+        }
+    });
+});
+</script>
+
+</body>
+</html>

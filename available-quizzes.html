@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Available Quizzes | e-Quiz</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="layout">
+  <aside class="sidebar">
+    <a class="brand" href="dashboard.html"><span class="brand-icon">Q</span><span>e-Quiz<small>LEARN. PRACTISE. SUCCEED.</small></span></a>
+    <nav aria-label="Main navigation"><a class="nav-link " href="dashboard.html"><span class="nav-icon">⌂</span>Dashboard</a>
+<a class="nav-link active" href="available-quizzes.html"><span class="nav-icon">▤</span>Available Quizzes</a>
+<a class="nav-link " href="my-results.html"><span class="nav-icon">▥</span>My Results</a></nav>
+    <div class="sidebar-bottom">
+      <a href="stuLogin.html" class="nav-link logout"><span class="nav-icon">↪</span>Log out</a>
+      <div class="copyright">© 2026 e-Quiz</div>
+    </div>
+  </aside>
+  <main class="main">
+    <header class="topbar"><div class="user"><span>Student</span><span class="avatar">S</span></div></header>
+    <div class="content">
+
+      <section class="welcome"><div><h1>Available Quizzes</h1><p class="sub">Choose a subject and test your knowledge.</p></div><span class="pill">4 quizzes available</span></section>
+      <div class="toolbar"><input class="search" id="quizSearch" type="search" placeholder="Search quizzes..." aria-label="Search quizzes"><div class="filters"><button class="filter active" data-filter="all">All</button><button class="filter" data-filter="programming">Programming</button><button class="filter" data-filter="database">Database</button><button class="filter" data-filter="security">Security</button></div></div>
+      <section class="quiz-grid" id="quizGrid">
+        <article class="quiz-card" data-category="programming" data-title="introduction to programming">
+          <div class="quiz-card-top"><span class="quiz-icon">{ }</span><span class="pill">Beginner</span></div>
+          <span class="category">PROGRAMMING</span><h3>Introduction to Programming</h3><p>Test your understanding of programming basics and logic.</p>
+          <div class="meta"><span>▤ 10 questions</span><span>◷ 15 min</span></div>
+          <button type="button" class="btn start-quiz" data-quiz="Introduction to Programming">Start Quiz →</button>
+        </article>
+        <article class="quiz-card" data-category="database" data-title="database fundamentals">
+          <div class="quiz-card-top"><span class="quiz-icon">▤</span><span class="pill">Intermediate</span></div>
+          <span class="category">DATABASE</span><h3>Database Fundamentals</h3><p>Explore tables, relationships, keys, and SQL concepts.</p>
+          <div class="meta"><span>▤ 15 questions</span><span>◷ 20 min</span></div>
+          <button type="button" class="btn start-quiz" data-quiz="Database Fundamentals">Start Quiz →</button>
+        </article>
+        <article class="quiz-card" data-category="security" data-title="data and network security">
+          <div class="quiz-card-top"><span class="quiz-icon">◇</span><span class="pill">Intermediate</span></div>
+          <span class="category">SECURITY</span><h3>Data and Network Security</h3><p>Review cybersecurity principles and network protection.</p>
+          <div class="meta"><span>▤ 12 questions</span><span>◷ 18 min</span></div>
+          <button type="button" class="btn start-quiz" data-quiz="Data and Network Security">Start Quiz →</button>
+        </article>
+        <article class="quiz-card" data-category="programming" data-title="object-oriented programming">
+          <div class="quiz-card-top"><span class="quiz-icon">⌘</span><span class="pill">Advanced</span></div>
+          <span class="category">PROGRAMMING</span><h3>Object-Oriented Programming</h3><p>Challenge yourself with classes, objects, and inheritance.</p>
+          <div class="meta"><span>▤ 15 questions</span><span>◷ 25 min</span></div>
+          <button type="button" class="btn start-quiz" data-quiz="Object-Oriented Programming">Start Quiz →</button>
+        </article></section>
+      <p class="empty" id="noQuizzes">No quizzes match your search. Try another keyword or category.</p>
+      <dialog id="quizDialog" style="border:0;border-radius:16px;max-width:420px;width:calc(100% - 40px);padding:28px;box-shadow:0 20px 60px #17255430">
+        <h2 id="dialogTitle">Quiz selected</h2><p class="sub">This quiz is ready to be connected to your quiz-attempt page.</p><br>
+        <div style="display:flex;gap:10px;justify-content:flex-end"><button class="btn btn-light" id="closeDialog" type="button">Cancel</button><button class="btn" id="continueQuiz" type="button">Continue</button></div>
+      </dialog>
+
+      <footer class="footer"><span>© 2026 e-Quiz</span><span>Learn something new every day.</span></footer>
+    </div>
+  </main>
+</div>
+<script>
+const search = document.getElementById('quizSearch');
+const cards = [...document.querySelectorAll('.quiz-card')];
+const filters = [...document.querySelectorAll('.filter')];
+const empty = document.getElementById('noQuizzes');
+let currentFilter = 'all';
+function applyFilters() {
+  const term = search.value.trim().toLowerCase();
+  let shown = 0;
+  cards.forEach(card => {
+    const matches = (currentFilter === 'all' || card.dataset.category === currentFilter) &&
+      card.dataset.title.includes(term);
+    card.style.display = matches ? '' : 'none';
+    if (matches) shown++;
+  });
+  empty.style.display = shown ? 'none' : 'block';
+}
+search.addEventListener('input', applyFilters);
+filters.forEach(btn => btn.addEventListener('click', () => {
+  currentFilter = btn.dataset.filter;
+  filters.forEach(item => item.classList.toggle('active', item === btn));
+  applyFilters();
+}));
+const dialog = document.getElementById('quizDialog');
+let selectedQuiz = '';
+document.querySelectorAll('.start-quiz').forEach(btn => btn.addEventListener('click', () => {
+  selectedQuiz = btn.dataset.quiz;
+  document.getElementById('dialogTitle').textContent = selectedQuiz;
+  dialog.showModal();
+}));
+document.getElementById('closeDialog').addEventListener('click', () => dialog.close());
+document.getElementById('continueQuiz').addEventListener('click', () => {
+  dialog.close();
+  alert('Connect "' + selectedQuiz + '" to your quiz-attempt page.');
+});
+</script>
+</body>
+</html>

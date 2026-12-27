@@ -1,0 +1,98 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login | e-Quiz</title>
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+    <div class="login-container">
+        <div class="login-card">
+
+            <div class="form-heading">
+                <div class="form-icon">
+                    <img src="assets/icons/eQuiz%20icon_blue.png" alt="e-Quiz logo">
+                </div>
+
+                <h1>Admin Login</h1>
+                <p class="subtitle">Sign in to manage e-Quiz</p>
+            </div>
+
+            <form id="adminLoginForm">
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="Enter your email"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        placeholder="Enter your password"
+                        required
+                    >
+                </div>
+
+                <p id="loginError" class="error-message" hidden></p>
+
+                <button type="submit">Login</button>
+            </form>
+
+            <a href="stuLogin.html" class="back-link">
+                Back to Student Login
+            </a>
+
+            <p class="footer-text">
+                © 2026 e-Quiz | MIT4301 • 24550043 • Arunodya
+            </p>
+
+        </div>
+    </div>
+
+    <script>
+        document.getElementById("adminLoginForm")
+            .addEventListener("submit", async function (event) {
+
+                event.preventDefault();
+
+                const error = document.getElementById("loginError");
+                const formData = new FormData(this);
+
+                error.hidden = true;
+                error.textContent = "";
+
+                try {
+                    const response = await fetch("backend/admin-login.php", {
+                        method: "POST",
+                        body: formData
+                    });
+
+                    const result = await response.json();
+
+                    if (result.success) {
+                        window.location.href = "adminDash.html";
+                    } else {
+                        error.textContent = result.message;
+                        error.hidden = false;
+                    }
+
+                } catch (err) {
+                    error.textContent = "Unable to connect to the server. Please try again.";
+                    error.hidden = false;
+                }
+            });
+    </script>
+
+</body>
+</html>

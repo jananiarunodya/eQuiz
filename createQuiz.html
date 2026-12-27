@@ -1,0 +1,126 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>e-Quiz | Create Quiz</title>
+    <link rel="stylesheet" href="admin.css">
+</head>
+
+<body id="create-quiz-page">
+
+    <!-- Admin Navigation Bar -->
+    <header class="admin-navbar">
+
+        <a href="adminDash.html" class="admin-brand">
+            <span class="student-logo">
+                <div class="form-icon">
+                    <img src="assets/icons/eQuiz%20icon_blue.png" alt="e-Quiz logo">
+                </div>
+            </span>
+            <span>e-Quiz</span>
+        </a>
+
+        <div class="admin-user">
+            <span class="admin-name">Administrator</span>
+
+            <button class="admin-logout"
+                    type="button"
+                    onclick="window.location.href='adminLogin.html'">
+                Logout
+            </button>
+        </div>
+
+    </header>
+
+    <main class="admin-container">
+
+        <h1>Create Quiz</h1>
+        <p>Enter the details of your new quiz.</p>
+
+        <form class="admin-form" id="createQuizForm">
+
+            <label for="quizTitle">Quiz Name</label>
+            <input type="text" id="quizTitle" required
+                   placeholder="Enter quiz name">
+
+            <label for="quizDescription">Description</label>
+            <textarea id="quizDescription" required
+                      placeholder="Enter quiz description"></textarea>
+
+            <label for="questionCount">Number of Questions</label>
+            <input type="number" id="questionCount"
+                   min="1" required placeholder="e.g. 10">
+
+            <label for="quizDuration">Duration (minutes)</label>
+            <input type="number" id="quizDuration"
+                   min="1" required placeholder="e.g. 15">
+
+            <button type="submit" class="admin-button" id="createQuizButton">
+                Create Quiz
+            </button>
+
+        </form>
+
+        <a class="admin-back" href="adminDash.html">
+            ← Back to Dashboard
+        </a>
+
+    </main>
+
+    <script>
+        document.getElementById("createQuizForm").addEventListener("submit", async function(event) {
+
+            event.preventDefault();
+
+            const button = document.getElementById("createQuizButton");
+
+            const formData = new FormData();
+
+            formData.append("title", document.getElementById("quizTitle").value.trim());
+            formData.append("description", document.getElementById("quizDescription").value.trim());
+            formData.append("question_count", document.getElementById("questionCount").value);
+            formData.append("duration", document.getElementById("quizDuration").value);
+
+            button.disabled = true;
+            button.textContent = "Creating...";
+
+            try {
+
+                const response = await fetch("backend/create-quiz.php", {
+                    method: "POST",
+                    body: formData
+                });
+
+                const result = await response.json();
+
+                if (result.success) {
+
+                    alert(result.message);
+
+window.location.href =
+    "manageQuestions.html?quiz_id=" + result.quiz_id;
+                } else {
+
+                    alert(result.message);
+
+                }
+
+            } catch (error) {
+
+                console.error("Error:", error);
+                alert("Unable to create the quiz. Please try again.");
+
+            } finally {
+
+                button.disabled = false;
+                button.textContent = "Create Quiz";
+
+            }
+
+        });
+    </script>
+
+</body>
+</html>

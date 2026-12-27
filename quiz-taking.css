@@ -1,0 +1,185 @@
+* Quiz Taking Page */
+
+.student-logo img {
+    width: 35px;
+    height: 35px;
+    object-fit: contain;
+    display: block;
+}
+
+.student-logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.form-icon {
+    width: 35px;
+    height: 35px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#take-quiz-page {
+    background: #f5f8f7;
+}
+
+.quiz-taking-container {
+    width: 90%;
+    max-width: 950px;
+    margin: 40px auto;
+}
+
+.quiz-taking-heading {
+    margin-bottom: 30px;
+}
+
+.quiz-taking-heading h1 {
+    margin: 20px 0 10px;
+    color: #183b32;
+    font-size: 30px;
+}
+
+.quiz-taking-heading p {
+    color: #66736e;
+    line-height: 1.6;
+}
+
+.quiz-taking-details {
+    display: flex;
+    gap: 25px;
+    margin-top: 18px;
+    color: #53645c;
+    font-size: 14px;
+}
+
+.quiz-progress-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 18px 22px;
+    background: #e8f5ed;
+    border-radius: 12px;
+    margin-bottom: 22px;
+    color: #245c43;
+    font-size: 14px;
+}
+
+.student-question-card {
+    background: #ffffff;
+    border: 1px solid #e5ebe7;
+    border-radius: 14px;
+    padding: 25px;
+    margin-bottom: 22px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.04);
+}
+
+.student-question-card h2 {
+    color: #25804d;
+    font-size: 17px;
+    margin: 0 0 15px;
+}
+
+.student-question-text {
+    font-size: 17px;
+    line-height: 1.6;
+    color: #263c32;
+    margin-bottom: 22px;
+}
+
+.student-answer-options {
+    display: grid;
+    gap: 12px;
+}
+
+.student-answer-option {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 16px;
+    border: 1px solid #e1e8e3;
+    border-radius: 9px;
+    cursor: pointer;
+    transition: 0.2s;
+    color: #34483d;
+}
+
+.student-answer-option:hover {
+    background: #f0f8f2;
+    border-color: #70b68a;
+}
+
+.student-answer-option:has(input:checked) {
+    background: #eaf6ee;
+    border-color: #32945b;
+}
+
+.student-answer-option input {
+    accent-color: #25804d;
+    width: 17px;
+    height: 17px;
+    flex-shrink: 0;
+}
+
+.student-answer-option strong {
+    color: #25804d;
+    margin-right: 5px;
+}
+
+.quiz-submit-section {
+    text-align: center;
+    background: #ffffff;
+    padding: 25px;
+    border-radius: 14px;
+    margin-top: 25px;
+}
+
+.quiz-submit-section p {
+    color: #66736e;
+    margin-bottom: 18px;
+}
+
+.submit-quiz-btn {
+    background: #25804d;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 14px 35px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.submit-quiz-btn:hover {
+    background: #19653b;
+}
+
+.no-questions {
+    padding: 30px;
+    background: white;
+    border-radius: 12px;
+    text-align: center;
+    color: #66736e;
+}
+
+@media (max-width: 600px) {
+
+    .quiz-taking-container {
+        width: 94%;
+        margin: 25px auto;
+    }
+
+    .quiz-taking-details,
+    .quiz-progress-card {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+
+    .student-question-card {
+        padding: 18px;
+    }
+
+}

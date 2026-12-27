@@ -1,0 +1,128 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>e-Quiz | My Results</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body id="view-results-page">
+
+    <!-- Navigation Bar -->
+    <header class="student-navbar">
+        <div class="student-brand">
+            <span class="student-logo">
+                <div class="form-icon">
+    <img src="assets/icons/eQuiz%20icon_green.png" alt="e-Quiz logo">
+</div></span>
+            <span>e-Quiz</span>
+        </div>
+
+        <div class="student-user">
+            <button class="student-profile-btn"
+                    type="button"
+                    onclick="window.location.href='stuLandingPage.html#profilePanel'"
+                    aria-label="Edit student profile"
+                    title="Edit Profile">
+                <span class="profile-icon">👤</span>
+            </button>
+
+            <span class="student-name" id="studentName">Student</span>
+
+            <button class="student-logout"
+                    type="button"
+                    onclick="window.location.href='stuLogin.html'">
+                Logout
+            </button>
+        </div>
+    </header>
+
+    <!-- Results Content -->
+    <main class="results-container">
+
+        <section class="results-heading">
+            <h1>My Results</h1>
+            <p>View your quiz scores and track your progress.</p>
+        </section>
+
+        
+<div class="results-card">
+    <table class="results-table">
+        <thead>
+            <tr>
+                <th>Quiz Name</th>
+                <th>Date</th>
+                <th>Score</th>
+                <th>Result</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            <tr>
+                <td>Computer Fundamentals</td>
+                <td>20 Oct 2026</td>
+                <td class="result-score">8 / 10 (80%)</td>
+                <td>
+                    <span class="result-status">Completed</span>
+                </td>
+                <td class="result-actions">
+                    <button class="report-btn"
+                            onclick="downloadReport('Computer Fundamentals')">
+                        Download Report
+                    </button>
+
+                    <button class="answersheet-btn"
+                            onclick="viewAnswerSheet('Computer Fundamentals')">
+                        Marked Answer Sheet
+                    </button>
+                </td>
+            </tr>
+
+            <tr>
+                <td>Mathematics</td>
+                <td>18 Oct 2026</td>
+                <td class="result-score">12 / 15 (80%)</td>
+                <td>
+                    <span class="result-status">Completed</span>
+                </td>
+                <td class="result-actions">
+                    <button class="report-btn"
+                            onclick="downloadReport('Mathematics')">
+                        Download Report
+                    </button>
+
+                    <button class="answersheet-btn"
+                            onclick="viewAnswerSheet('Mathematics')">
+                        Marked Answer Sheet
+                    </button>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+
+        <div class="results-actions">
+            <button type="button"
+                    class="back-dashboard-btn"
+                    onclick="window.location.href='stuLandingPage.html'">
+                ← Back to Dashboard
+            </button>
+        </div>
+
+        <footer class="student-footer">
+            © 2026 e-Quiz |  MIT4301 • 24550043 • Arunodya 
+        </footer>
+
+    </main>
+
+    <script>
+        document.getElementById("studentName").textContent =
+            localStorage.getItem("studentName") || "Student";
+    </script>
+
+</body>
+</html>

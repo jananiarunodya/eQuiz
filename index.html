@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>e-Quiz | Simple E-Learning Quiz and Grading System</title>
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar">
+    <a class="brand" href="#" onclick="showPage('student');return false;"><span class="brand-icon">e</span><span>e-Quiz<small>LEARN • PRACTISE • GROW</small></span></a>
+    <div class="nav-label">STUDENT</div>
+    <nav>
+      <button class="nav-link active" data-page="student" onclick="showPage('student')"><span>⌂</span> Dashboard</button>
+      <button class="nav-link" data-page="available" onclick="showPage('available')"><span>▤</span> Available quizzes</button>
+      <button class="nav-link" data-page="history" onclick="showPage('history')"><span>◷</span> My results</button>
+    </nav>
+    <div class="nav-label admin-label">ADMINISTRATION</div>
+    <nav>
+      <button class="nav-link" data-page="admin" onclick="showPage('admin')"><span>▦</span> Admin dashboard</button>
+      <button class="nav-link" data-page="manage" onclick="showPage('manage')"><span>☷</span> Manage quizzes</button>
+      <button class="nav-link" data-page="adminResults" onclick="showPage('adminResults')"><span>♧</span> Student results</button>
+    </nav>
+    <div class="sidebar-note"><strong>Keep learning ✨</strong><p>Every question is a step towards your goals.</p></div>
+    <div class="sidebar-footer">MIT4301 · 24550043 ARUNODYA</div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div class="topbar-left"><button class="menu-toggle" onclick="document.getElementById('sidebar').classList.toggle('open')">☰</button><div class="breadcrumb">Workspace <span>/</span> <strong id="crumb">Dashboard</strong></div></div>
+      <div class="topbar-right">
+        <label class="role-switch">Preview role
+          <select id="roleSelect" onchange="changeRole(this.value)">
+            <option value="student">Student</option><option value="admin">Administrator</option>
+          </select>
+        </label>
+        <div class="avatar" id="avatar">ST</div>
+        <div class="user-meta"><strong id="userName">Student</strong><small id="userRole">Student account</small></div>
+        <button class="btn btn-outline btn-small" onclick="showPage('login')">Log out</button>
+      </div>
+    </header>
+
+    <div class="page-wrap">
+      <!-- LOGIN -->
+      <section class="page" id="page-login">
+        <div class="auth-layout">
+          <div class="auth-promo">
+            <a class="brand brand-light" href="#"><span class="brand-icon">e</span><span>e-Quiz<small>LEARN • PRACTISE • GROW</small></span></a>
+            <div><span class="eyebrow light">YOUR LEARNING SPACE</span><h1>Small quizzes.<br>Big progress.</h1><p>Practise what you learn, check your understanding, and follow your progress in one simple place.</p>
+              <div class="promo-stat"><div><strong>Learn</strong><small>At your own pace</small></div><div><strong>Practise</strong><small>One question at a time</small></div><div><strong>Improve</strong><small>See your results</small></div></div>
+            </div>
+            <small class="copyright">© 2026 e-Quiz · MIT4301 24550043 ARUNODYA</small>
+          </div>
+          <div class="auth-panel">
+            <div class="auth-box"><span class="eyebrow">WELCOME BACK</span><h2>Sign in to e-Quiz</h2><p class="muted">Enter your details to access your account.</p>
+              <form id="loginForm">
+                <div class="field"><label for="loginEmail">Email address</label><input id="loginEmail" type="email" placeholder="student@example.com" required value="student@example.com"></div>
+                <div class="field"><label for="loginPassword">Password</label><input id="loginPassword" type="password" placeholder="Enter password" required value="password123"></div>
+                <div class="field"><label for="loginRole">Sign in as</label><select id="loginRole"><option value="student">Student</option><option value="admin">Administrator</option></select></div>
+                <button class="btn btn-primary btn-block" type="submit">Sign in <span>→</span></button>
+              </form>
+              <div class="auth-switch">New student? <button class="text-button" onclick="showPage('register')">Create an account</button></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- REGISTER -->
+      <section class="page hidden" id="page-register">
+        <div class="auth-layout">
+          <div class="auth-promo"><a class="brand brand-light" href="#"><span class="brand-icon">e</span><span>e-Quiz<small>LEARN • PRACTISE • GROW</small></span></a><div><span class="eyebrow light">START LEARNING</span><h1>Your next step<br>starts here.</h1><p>Create a student account to access available quizzes and keep a record of your results.</p></div><small class="copyright">© 2026 e-Quiz · 24550043 ARUNODYA</small></div>
+          <div class="auth-panel"><div class="auth-box"><span class="eyebrow">STUDENT REGISTRATION</span><h2>Create an account</h2><p class="muted">Fill in the details below to get started.</p>
+            <form id="registerForm"><div class="field"><label for="regName">Full name</label><input id="regName" required placeholder="Your full name"></div><div class="field"><label for="regEmail">Email address</label><input id="regEmail" type="email" required placeholder="you@example.com"></div><div class="field"><label for="regPassword">Password</label><input id="regPassword" type="password" minlength="8" required placeholder="At least 8 characters"></div><div class="field"><label for="regConfirm">Confirm password</label><input id="regConfirm" type="password" minlength="8" required placeholder="Re-enter password"></div><button class="btn btn-primary btn-block">Create account →</button></form>
+            <div class="auth-switch">Already registered? <button class="text-button" onclick="showPage('login')">Sign in</button></div><div class="demo-note">This form currently demonstrates the interface only. PHP should validate and store registrations securely.</div>
+          </div></div>
+        </div>
+      </section>
+
+      <!-- STUDENT DASHBOARD -->
+      <section class="page" id="page-student">
+        <div class="page-heading"><div><span class="eyebrow">STUDENT WORKSPACE</span><h1>Welcome back, <span id="welcomeName">Student</span> <span class="wave">✦</span></h1><p>Ready to test your knowledge? Choose a quiz and keep progressing.</p></div><button class="btn btn-primary" onclick="showPage('available')">＋ Browse quizzes</button></div>
+        <div class="stats-grid">
+          <article class="stat-card"><div class="stat-heading">Quizzes completed <span class="stat-icon purple">✓</span></div><strong class="stat-number" id="completedCount">12</strong><small class="stat-foot"><span class="positive">+3</span> this month</small></article>
+          <article class="stat-card"><div class="stat-heading">Average score <span class="stat-icon green">↗</span></div><strong class="stat-number">86%</strong><small class="stat-foot">Across completed quizzes</small></article>
+          <article class="stat-card"><div class="stat-heading">Available quizzes <span class="stat-icon yellow">▤</span></div><strong class="stat-number" id="availableCount">4</strong><small class="stat-foot">Ready to attempt</small></article>
+          <article class="stat-card"><div class="stat-heading">Highest score <span class="stat-icon pink">★</span></div><strong class="stat-number">96%</strong><small class="stat-foot">Your personal best</small></article>
+        </div>
+        <div class="two-column">
+          <div class="panel"><div class="panel-heading"><div><h2>Available quizzes</h2><p>Choose a quiz to get started.</p></div><button class="text-button" onclick="showPage('available')">View all →</button></div><div id="dashboardQuizList" class="quiz-list"></div></div>
+          <div class="panel"><div class="panel-heading"><div><h2>Recent activity</h2><p>Your learning at a glance.</p></div></div><div class="activity-list"><div class="activity"><span class="activity-icon green">✓</span><div><strong>Database Essentials completed</strong><p>Score: 92% · Recent activity</p></div></div><div class="activity"><span class="activity-icon purple">★</span><div><strong>Information Systems completed</strong><p>Score: 75% · Previous attempt</p></div></div><div class="activity"><span class="activity-icon yellow">↗</span><div><strong>Keep your progress going</strong><p>Try another available quiz today.</p></div></div></div><div class="goal-box"><div class="goal-head"><strong>Weekly learning goal</strong><span>3 / 5</span></div><div class="progress"><span style="width:60%"></span></div><small>Complete two more quizzes to reach your goal.</small></div></div>
+        </div>
+      </section>
+
+      <!-- AVAILABLE QUIZZES -->
+      <section class="page hidden" id="page-available">
+        <div class="page-heading"><div><span class="eyebrow">QUIZ LIBRARY</span><h1>Available quizzes</h1><p>Choose an available multiple-choice quiz to begin.</p></div></div>
+        <div class="filter-bar"><div class="search-box"><span>⌕</span><input id="quizSearch" placeholder="Search quiz title..." oninput="renderQuizzes()"></div><select id="quizStatusFilter" onchange="renderQuizzes()"><option value="all">All quizzes</option><option value="Available">Available</option><option value="Completed">Completed</option></select></div>
+        <div id="availableQuizList" class="quiz-grid"></div>
+      </section>
+
+      <!-- QUIZ ATTEMPT -->
+      <section class="page hidden" id="page-attempt">
+        <div class="page-heading"><div><span class="eyebrow">QUIZ IN PROGRESS</span><h1 id="attemptTitle">Web Development Basics</h1><p>Read each question carefully and select one answer.</p></div><span class="status-pill status-blue" id="attemptCounter">Question 1 of 5</span></div>
+        <div class="attempt-layout"><div class="panel attempt-panel"><div class="question-progress"><span id="questionProgressText">Question 1 of 5</span><strong id="questionProgressPercent">20% complete</strong></div><div class="progress large"><span id="questionProgressBar" style="width:20%"></span></div><div class="question-number" id="questionNumber">QUESTION 01</div><h2 class="question-text" id="questionText"></h2><div id="answerOptions" class="answer-options"></div><div class="attempt-actions"><button class="btn btn-outline" id="previousQuestion" onclick="moveQuestion(-1)">← Previous</button><button class="btn btn-primary" id="nextQuestion" onclick="moveQuestion(1)">Next question →</button></div></div>
+          <aside class="panel quiz-overview"><h2>Quiz overview</h2><p class="muted">Your selected answers are shown below. You can return to a question before submitting.</p><div class="overview-stat"><span>Answered</span><strong id="answeredCount">0 / 5</strong></div><div id="questionNavigator" class="question-navigator"></div><div class="notice">Your score will be calculated automatically after submission.</div><button class="btn btn-primary btn-block" onclick="submitQuiz()">Submit quiz</button></aside></div>
+      </section>
+
+      <!-- RESULT -->
+      <section class="page hidden" id="page-result">
+        <div class="page-heading"><div><span class="eyebrow">QUIZ COMPLETE</span><h1>Your quiz result</h1><p>Review the result calculated from your submitted answers.</p></div></div>
+        <div class="panel result-panel"><div class="result-check">✓</div><span class="eyebrow">RESULT SUMMARY</span><h2 id="resultGreeting">Well done!</h2><p id="resultSubtitle" class="muted">Your quiz has been evaluated.</p><div class="score-circle" id="scoreCircle"><div><strong id="resultScore">0%</strong><small>Overall score</small></div></div><span id="resultStatus" class="status-pill status-green">Completed</span><div class="result-stats"><div><strong id="correctCount">0</strong><small>Correct answers</small></div><div><strong id="incorrectCount">0</strong><small>Incorrect answers</small></div><div><strong id="totalCount">5</strong><small>Total questions</small></div></div><div class="result-actions"><button class="btn btn-primary" onclick="showPage('history')">View result history</button><button class="btn btn-outline" onclick="showPage('available')">Back to quizzes</button></div></div>
+      </section>
+
+      <!-- STUDENT RESULT HISTORY -->
+      <section class="page hidden" id="page-history">
+        <div class="page-heading"><div><span class="eyebrow">YOUR PROGRESS</span><h1>My result history</h1><p>Review previous quiz attempts and scores.</p></div></div>
+        <div class="stats-grid compact-stats"><article class="stat-card"><div class="stat-heading">Recorded attempts <span class="stat-icon purple">◷</span></div><strong class="stat-number" id="historyCount">3</strong></article><article class="stat-card"><div class="stat-heading">Average score <span class="stat-icon green">↗</span></div><strong class="stat-number">86%</strong></article><article class="stat-card"><div class="stat-heading">Passed <span class="stat-icon yellow">✓</span></div><strong class="stat-number">3</strong></article></div>
+        <div class="panel"><div class="panel-heading"><div><h2>Previous results</h2><p>Sample records for interface demonstration.</p></div></div><div class="table-wrap"><table class="data-table"><thead><tr><th>Quiz</th><th>Date</th><th>Score</th><th>Status</th></tr></thead><tbody id="historyTable"></tbody></table></div></div>
+      </section>
+
+      <!-- ADMIN DASHBOARD -->
+      <section class="page hidden" id="page-admin">
+        <div class="page-heading"><div><span class="eyebrow">ADMINISTRATION</span><h1>Administrator dashboard</h1><p>Manage quiz content and review student performance.</p></div><button class="btn btn-primary" onclick="showPage('manage')">＋ Manage quizzes</button></div>
+        <div class="stats-grid"><article class="stat-card"><div class="stat-heading">Total quizzes <span class="stat-icon purple">▤</span></div><strong class="stat-number" id="adminQuizCount">4</strong><small class="stat-foot">Stored quiz records</small></article><article class="stat-card"><div class="stat-heading">Questions <span class="stat-icon green">☷</span></div><strong class="stat-number">20</strong><small class="stat-foot">Multiple-choice questions</small></article><article class="stat-card"><div class="stat-heading">Student attempts <span class="stat-icon yellow">♧</span></div><strong class="stat-number" id="adminAttempts">124</strong><small class="stat-foot">Sample submissions</small></article><article class="stat-card"><div class="stat-heading">Average score <span class="stat-icon pink">↗</span></div><strong class="stat-number">78%</strong><small class="stat-foot">Across all attempts</small></article></div>
+        <div class="two-column"><div class="panel"><div class="panel-heading"><div><h2>Quiz management</h2><p>View and edit quiz records.</p></div><button class="text-button" onclick="showPage('manage')">Manage all →</button></div><div id="adminQuizList" class="quiz-list"></div></div><div class="panel"><div class="panel-heading"><div><h2>Quick actions</h2><p>Common administrator tasks.</p></div></div><button class="quick-action" onclick="showPage('manage')"><span class="quick-icon purple">＋</span><span><strong>Create or edit quizzes</strong><small>Maintain quiz titles and descriptions</small></span><b>→</b></button><button class="quick-action" onclick="showPage('manage')"><span class="quick-icon green">☷</span><span><strong>Manage questions</strong><small>Add MCQs and correct answers</small></span><b>→</b></button><button class="quick-action" onclick="showPage('adminResults')"><span class="quick-icon yellow">♧</span><span><strong>View student results</strong><small>Review scores and attempts</small></span><b>→</b></button></div></div>
+      </section>
+
+      <!-- ADMIN QUIZ MANAGEMENT -->
+      <section class="page hidden" id="page-manage">
+        <div class="page-heading"><div><span class="eyebrow">QUIZ CONTENT</span><h1>Manage quizzes</h1><p>Create, update, and remove quizzes and their questions.</p></div><button class="btn btn-primary" onclick="openQuizForm()">＋ Create quiz</button></div>
+        <div class="panel"><div class="panel-heading"><div><h2>All quizzes</h2><p>Sample data shown until connected to MySQL.</p></div></div><div class="table-wrap"><table class="data-table"><thead><tr><th>Quiz title</th><th>Questions</th><th>Duration</th><th>Status</th><th>Actions</th></tr></thead><tbody id="manageQuizTable"></tbody></table></div></div>
+        <div class="panel form-panel hidden" id="quizFormPanel"><div class="panel-heading"><div><h2 id="quizFormHeading">Create quiz</h2><p>Enter the details and save the quiz.</p></div><button class="icon-close" onclick="closeQuizForm()">×</button></div><form id="quizForm"><input type="hidden" id="editQuizId"><div class="form-grid"><div class="field full"><label for="newQuizTitle">Quiz title *</label><input id="newQuizTitle" required placeholder="e.g. Introduction to Databases"></div><div class="field full"><label for="newQuizDescription">Description</label><textarea id="newQuizDescription" placeholder="Briefly describe the quiz"></textarea></div><div class="field"><label for="newQuizDuration">Duration (minutes)</label><input id="newQuizDuration" type="number" min="1" value="15" required></div><div class="field"><label for="newQuizStatus">Status</label><select id="newQuizStatus"><option value="Available">Available</option><option value="Draft">Draft</option></select></div></div><div class="form-actions"><button type="button" class="btn btn-outline" onclick="closeQuizForm()">Cancel</button><button class="btn btn-primary">Save quiz</button></div></form></div>
+      </section>
+
+      <!-- ADMIN RESULTS -->
+      <section class="page hidden" id="page-adminResults">
+        <div class="page-heading"><div><span class="eyebrow">REPORTING</span><h1>Student results</h1><p>Review students’ submitted quiz attempts and scores.</p></div></div>
+        <div class="panel"><div class="panel-heading"><div><h2>Result records</h2><p>Sample records for the administrator interface.</p></div></div><div class="table-wrap"><table class="data-table"><thead><tr><th>Student</th><th>Quiz</th><th>Date</th><th>Score</th><th>Grade/status</th></tr></thead><tbody id="adminResultsTable"></tbody></table></div></div>
+      </section>
+
+      <!-- ADMIN QUESTION MANAGEMENT -->
+      <section class="page hidden" id="page-questions">
+        <div class="page-heading"><div><span class="eyebrow">QUESTION MANAGEMENT</span><h1 id="questionManageTitle">Manage questions</h1><p>Add multiple-choice options and specify the correct answer.</p></div><button class="btn btn-primary" onclick="addQuestionForm()">＋ Add question</button></div>
+        <div id="questionForms"></div>
+        <div class="form-actions"><button class="btn btn-outline" onclick="showPage('manage')">Back to quizzes</button><button class="btn btn-primary" onclick="saveQuestionForms()">Save questions</button></div>
+      </section>
+    </div>
+  </main>
+</div>
+<div id="toast" class="toast" role="status"></div>
+<script src="assets/js/app.js"></script>
+</body>
+</html>
